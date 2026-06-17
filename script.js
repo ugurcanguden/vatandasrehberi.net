@@ -4,6 +4,7 @@
    yeni bir nesne ekleyin.
    ===================================================== */
 
+// ---- Yayın Konfigürasyonu ----
 const PUBLICATIONS = [
   {
     title: "Tapu Mevzuat",
@@ -20,13 +21,86 @@ const PUBLICATIONS = [
   /* Yeni yayın için buraya yeni nesne ekleyin:
   {
     title: "Yeni Rehber",
-    description: "Açıklama metni buraya gelecek.",
+    description: "Açıklama metni.",
     url: "https://yenirehber.vatandasrehberi.net/",
     iconSvg: `...`
   }
   */
 ];
 
+// ---- AdSense ----
+const ADSENSE_CLIENT = 'ca-pub-9339461513261360';
+
+function loadAdSense() {
+  if (document.querySelector('script[src*="adsbygoogle"]')) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+  s.crossOrigin = 'anonymous';
+  document.head.appendChild(s);
+}
+
+// ---- Çerez Onay Yönetimi ----
+const CONSENT_KEY = 'vr_cookie_consent';
+
+function getConsent() {
+  try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+}
+function setConsent(value) {
+  try { localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
+}
+
+function initCookieConsent() {
+  const consent = getConsent();
+  if (consent === 'accepted') {
+    loadAdSense();
+    return;
+  }
+  if (consent === 'rejected') return;
+
+  // İlk ziyaret — banner göster
+  const banner = document.createElement('div');
+  banner.id = 'cookie-banner';
+  banner.className = 'cookie-banner';
+  banner.setAttribute('role', 'alertdialog');
+  banner.setAttribute('aria-label', 'Çerez bildirimi');
+  banner.innerHTML = `
+    <div class="cookie-banner-inner">
+      <p class="cookie-banner-text">
+        Bu site deneyimi iyileştirmek, ziyaretleri analiz etmek ve reklam hizmetleri
+        sunmak için çerezler kullanabilir.
+      </p>
+      <div class="cookie-banner-actions">
+        <button id="cookie-reject" class="cookie-btn cookie-btn-ghost">Reddet</button>
+        <a href="/cerez-politikasi.html" class="cookie-btn cookie-btn-outline">Detayları Gör</a>
+        <button id="cookie-accept" class="cookie-btn cookie-btn-primary">Kabul Et</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(banner);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => banner.classList.add('visible'));
+  });
+
+  banner.querySelector('#cookie-accept').addEventListener('click', () => {
+    setConsent('accepted');
+    hideBanner(banner);
+    loadAdSense();
+  });
+
+  banner.querySelector('#cookie-reject').addEventListener('click', () => {
+    setConsent('rejected');
+    hideBanner(banner);
+  });
+}
+
+function hideBanner(banner) {
+  banner.classList.remove('visible');
+  setTimeout(() => { if (banner.parentNode) banner.parentNode.removeChild(banner); }, 400);
+}
+
+// ---- Yayın Kartları ----
 function renderPublications() {
   const grid = document.getElementById('publications-grid');
   if (!grid) return;
@@ -40,6 +114,7 @@ function renderPublications() {
   `).join('');
 }
 
+// ---- Mobile Nav ----
 function initMobileNav() {
   const toggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('main-nav');
@@ -56,18 +131,19 @@ function initMobileNav() {
   });
 }
 
+// ---- Scroll Header ----
 function initScrollHeader() {
   const header = document.getElementById('site-header');
   if (!header) return;
-  const onScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 8);
-  };
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
 
+// ---- Init ----
 document.addEventListener('DOMContentLoaded', () => {
   renderPublications();
   initMobileNav();
   initScrollHeader();
+  initCookieConsent();
 });
