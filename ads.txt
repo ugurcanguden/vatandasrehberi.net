@@ -1,0 +1,5 @@
+# Google AdSense ads.txt satırı buraya eklenecek
+# AdSense hesabınızı onayladıktan sonra Google'ın verdiği pub-id ile
+# aşağıdaki satırı ekleyin ve bu yorum satırlarını silin:
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

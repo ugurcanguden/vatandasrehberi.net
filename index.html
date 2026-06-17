@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Vatandaş Rehberi | Tapu, Vergi ve Resmi İşlemler Rehberi</title>
+  <meta name="description" content="Tapu, vergi, gayrimenkul ve resmi işlemler hakkında sade ve anlaşılır vatandaş rehberleri.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Vatandaş Rehberi">
+
+  <link rel="canonical" href="https://vatandasrehberi.net/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vatandaş Rehberi | Tapu, Vergi ve Resmi İşlemler Rehberi">
+  <meta property="og:description" content="Tapu, vergi, gayrimenkul ve resmi işlemler hakkında sade ve anlaşılır vatandaş rehberleri.">
+  <meta property="og:url" content="https://vatandasrehberi.net/">
+  <meta property="og:site_name" content="Vatandaş Rehberi">
+  <meta property="og:locale" content="tr_TR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Vatandaş Rehberi | Tapu, Vergi ve Resmi İşlemler Rehberi">
+  <meta name="twitter:description" content="Tapu, vergi, gayrimenkul ve resmi işlemler hakkında sade ve anlaşılır vatandaş rehberleri.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Noscript: JS olmadan yayın kartlarını gizle, statik versiyonu göster -->
+  <noscript><style>#publications-grid { display: none; } .noscript-grid { display: grid !important; }</style></noscript>
+</head>
+<body>
+
+  <!-- ======================== HEADER ======================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Vatandaş Rehberi Ana Sayfa">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Vatandaş Rehberi</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Ana Navigasyon">
+        <ul>
+          <li><a href="https://tapumevzuat.vatandasrehberi.net/" target="_blank" rel="noopener">Tapu Mevzuat</a></li>
+          <li><a href="https://vergimevzuat.vatandasrehberi.net/" target="_blank" rel="noopener">Vergi Mevzuat</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle"
+        aria-label="Menüyü aç/kapat"
+        aria-expanded="false"
+        aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======================== HERO ======================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-text">
+          <div class="hero-eyebrow">Bağımsız Rehber Platformu</div>
+          <h1 id="hero-heading">Vatandaş<br>Rehberi</h1>
+          <p class="hero-desc">
+            Tapu, vergi, gayrimenkul ve resmi işlemler hakkında sade, anlaşılır
+            ve güncel bilgilendirici içerikler sunan bağımsız bir rehber platformu.
+          </p>
+          <div class="hero-actions">
+            <a href="https://tapumevzuat.vatandasrehberi.net/"
+               class="btn btn-primary"
+               target="_blank" rel="noopener">
+              Tapu Mevzuat'a Git
+            </a>
+            <a href="https://vergimevzuat.vatandasrehberi.net/"
+               class="btn btn-secondary"
+               target="_blank" rel="noopener">
+              Vergi Mevzuat'a Git
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== YAYINLAR ======================== -->
+    <section class="publications" id="yayinlar" aria-labelledby="yayinlar-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="yayinlar-heading">Yayınlarımız</h2>
+          <p>Vatandaşların günlük hayatta karşılaştığı resmi işlemlere dair pratik rehber kaynakları.</p>
+        </div>
+
+        <!-- JS ile doldurulur -->
+        <div class="publications-grid" id="publications-grid" aria-live="polite"></div>
+
+        <!-- JS kapalı kullanıcılar için statik yedek -->
+        <div class="publications-grid noscript-grid" style="display:none;" aria-hidden="true">
+          <article class="pub-card">
+            <div class="pub-card-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Tapu Mevzuat</h3>
+            <p>Tapu işlemleri, gayrimenkul mevzuatı, harçlar, ipotek, satış, miras ve resmi işlemler hakkında pratik rehberler.</p>
+            <a href="https://tapumevzuat.vatandasrehberi.net/" class="btn btn-card" target="_blank" rel="noopener">Siteye Git →</a>
+          </article>
+          <article class="pub-card">
+            <div class="pub-card-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <h3>Vergi Mevzuat</h3>
+            <p>Vergi mevzuatı, beyan, harç, istisna, muafiyet ve vatandaşları ilgilendiren mali konular hakkında anlaşılır içerikler.</p>
+            <a href="https://vergimevzuat.vatandasrehberi.net/" class="btn btn-card" target="_blank" rel="noopener">Siteye Git →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== HAKKIMIZDA ======================== -->
+    <section class="about" id="hakkimizda" aria-labelledby="hakkimizda-heading">
+      <div class="container">
+        <div class="about-inner">
+          <div class="about-accent" aria-hidden="true"></div>
+          <div class="about-content">
+            <h2 id="hakkimizda-heading">Hakkımızda</h2>
+            <p>
+              Vatandaş Rehberi; bireylerin tapu, vergi, gayrimenkul ve resmi işlemler
+              gibi karmaşık konularda doğru ve anlaşılır bilgiye kolayca ulaşmasını
+              sağlamak amacıyla kurulmuş bağımsız bir bilgilendirme platformudur.
+            </p>
+            <p>
+              Tüm içeriklerimiz, güncel resmi mevzuat ve düzenlemelere dayanılarak
+              hazırlanmakta; sade ve yalın bir dille sunulmaktadır.
+            </p>
+
+            <div class="about-disclaimer" role="note">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <p>
+                Bu platformdaki içerikler yalnızca bilgilendirme amaçlıdır; hukuki
+                veya mali danışmanlık hizmeti yerine geçmez. Kendi durumunuza özgü
+                konularda mutlaka uzman görüşü almanızı tavsiye ederiz.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark logo-mark--light" aria-hidden="true"></span>
+        <span>Vatandaş Rehberi</span>
+      </div>
+      <p class="footer-tagline">Bağımsız bilgilendirme platformudur.</p>
+      <nav class="footer-nav" aria-label="Alt Navigasyon">
+        <a href="https://tapumevzuat.vatandasrehberi.net/" target="_blank" rel="noopener">Tapu Mevzuat</a>
+        <a href="https://vergimevzuat.vatandasrehberi.net/" target="_blank" rel="noopener">Vergi Mevzuat</a>
+      </nav>
+      <p class="footer-copy">© 2026 Vatandaş Rehberi. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
